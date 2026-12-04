@@ -73,24 +73,24 @@ if __name__ == "__main__":
         "쫀득쿠키칩": 6000
     }
 
-items = sorted(products.items(),
+    items = sorted(products.items(),
                key=lambda item: item[1],
                reverse=True)
 
-print("최고가: ", items[0])
-print("최저가: ", items[-1])
-print("추천 TOP 3: ", items[3])
+    print("최고가: ", items[0])
+    print("최저가: ", items[-1])
+    print("추천 TOP 3: ", items[3])
 
 #3-2
 #보유 상품 집합과 관심 상품 집합의 교집합(&), 차집합(-), 합집합(|)을 구해 sorted()로 정렬
 #{} 대신 set()으로 빈 집합을 만들어야 하는 이유
 
-owned = {"콘칩", "빼빼로", "쫀득쿠키칩"}
-interested = {"빼빼로", "포카칩"}
+    owned = {"콘칩", "빼빼로", "쫀득쿠키칩"}
+    interested = {"빼빼로", "포카칩"}
 
-print(sorted(owned & interested))
-print(sorted(owned - interested))
-print(sorted(owned | interested))
+    print(sorted(owned & interested))
+    print(sorted(owned - interested))
+    print(sorted(owned | interested))
 
 # {}는 빈 딕셔너리이므로 빈집합을 만들 때는 set()을 사용해야함
 
@@ -99,16 +99,16 @@ print(sorted(owned | interested))
 #"1", "2" 키를 갖는 정산 리포트(딕셔너리 컴프리헨션)를 만들고
 #son.dumps(..., ensure_ascii=False)와  json.loads()로 직렬화·복원을 검증
 
-quantity = [1,2,0,-1,3]
-amount = [q  * 8000 for q in quantity if q > 0]
-report = {
-    str(i + 1): amount[i]
-    for i in range(len(amount))
-}
-data = json.dumps(report, ensure_ascii=False)
-result = json.loads(data)
+    quantity = [1,2,0,-1,3]
+    amount = [q  * 8000 for q in quantity if q > 0]
+    report = {
+        str(i + 1): amount[i]
+        for i in range(len(amount))
+    }
+    data = json.dumps(report, ensure_ascii=False)
+    result = json.loads(data)
 
-print(amount)
-print(data)
-print(result)
-print(report == result)
+    print(amount)
+    print(data)
+    print(result)
+    print(report == result)
