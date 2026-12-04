@@ -12,8 +12,6 @@
 # [2번] 순수 계산·검증 코어 모듈(common.py) 구현
 # 콘솔 프로젝트와 Streamlit 웹 앱 양쪽에서 재사용할 순수 함수 모듈 common.py를 구현
 
-import csv
-import io
 import json
 
 #2-1
@@ -45,41 +43,20 @@ def sum_values(*args):
 #parse_sales(raw)와 summarize(rows)를 구현해
 #CSV 바이트 검증(utf-8-sig, 크기 제한, 필수 열 ['product', 'quantity', 'price'], 행별 범위 검사)과
 #집계(revenue, quantity, by_product)를 처리
-MAX_BYTES = 2_000_000
-
-def parse_sales(raw):
-    if len(raw) > MAX_BYTES:
-        raise ValueError("파일 크기가 너무 큽니다.")
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError as exc :
-        raise ValueError("CSV는 UTF-8로 저장하세요.") from exc
-
-    reader = csv.DictReader(io.StringIO(text))
-
-    required = {"product", "price", "quantity"}
-
-    if not required.issubset(reader.fieldnames):
-        raise ValueError("필수 열 누락")
-
-    rows = []
-
-    for row in reader:
-        name = (raw["product"] of "").strip()
-
 def summarize(rows):
     by_product = {}
+
     for row in rows:
         name = row["product"]
-        by_product[name] = by_product.get(name, 0) + row['quantity'] * row['price']
-    return {'reveune':sum(by_product.values),
-            'quantity': sum(row['quantity'] for row in rows),
-            'by_product': by_product}
 
-try:
-    row.decode('utf-8-sig')
-except UnicodeDecodeError as exc:
-    raise ValueError('TXT는 UTF-8로 저장하세요.') from exc
+        by_product[name] = by_product.get(name, 0) + row["quantity"] * row["price"]
+
+    return {
+        "revenue": sum(by_product.values()),
+        "quantity": sum(row["quantity"] for row in rows),
+        "by_product": by_product
+    }
+
 
 # [3번] 자료구조·집합 연산·JSON·컴프리헨션 로직 구현
 # 포트폴리오의 상품 정렬, 비교, 정산 리포트, 데이터 직렬화에 쓰일 핵심 자료구조 로직을 구현
@@ -88,12 +65,13 @@ except UnicodeDecodeError as exc:
 #상품 목록을 sorted(..., key=lambda item: item[1], reverse=True)로 정렬하고
 #인덱싱/슬라이싱(items[0], items[-1], items[:3])으로 최고가·최저가·추천 TOP 3를 추출
 
-products = {
-    "콘칩" : 3000,
-    "빼빼로" : 4000,
-    "포카칩" : 5000,
-    "쫀득쿠키칩": 6000
-}
+if __name__ == "__main__":
+    products = {
+        "콘칩" : 3000,
+        "빼빼로" : 4000,
+        "포카칩" : 5000,
+        "쫀득쿠키칩": 6000
+    }
 
 items = sorted(products.items(),
                key=lambda item: item[1],
@@ -134,22 +112,3 @@ print(amount)
 print(data)
 print(result)
 print(report == result)
-
-# [4번] 콘솔 진입점 및 메뉴 루프(0~6번) 구현
-# 포트폴리오의 터미널 실행 진입점을 구현해 project_guide.html의 메뉴 요구사항을 충족
-
-#4-1
-#시작 시 프로그램 이름, 수업 시간(60), sys.executable을 출력
-import sys
-print("Hello, Python!")
-print("수업 시간: ", 60)
-print("실행기: ", sys.executable)
-
-#4-2
-#while True:와 if / elif / else로 1~6번 메뉴와 0번(break 종료) 메뉴를 구성하고
-#profile(**kwargs) 및 튜플 언패킹(x, y = (10, 20))을 반영
-def profile(**kwargs):
-    return kwargs
-point = (10, 20)
-x, y = point
-print(x, y)
